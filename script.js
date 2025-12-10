@@ -93,7 +93,7 @@ function handleOption(option){
     }
 
     else if(option === "Prices" || option === "Room Prices"){
-        botMessage("💰 Single: ₹2000\n💰 Double: ₹3500\n💰 Suite: ₹5000 💰 Luxury Suite: ₹9000");
+        botMessage("💰 Single: ₹2000\n💰 Double: ₹3500\n💰 Suite: ₹5000\n💰 Luxury Suite: ₹9000\n💰 Royal Suite: ₹12000");
         loadOptions(["Rooms", "Facilities", "Back", "Thank You"]);
     }
 
