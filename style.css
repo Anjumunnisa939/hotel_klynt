@@ -1,0 +1,512 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(120deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1, #84fab0, #8fd3f4);
+    background-size: 300% 300%;
+    animation: gradientShift 15s ease infinite;
+    color: #222;
+}
+
+header {
+    background: linear-gradient(to right, #8e2de2, #4a00e0);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+header nav a {
+    color: white;
+    margin-left: 15px;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+header nav a:hover {
+    color: #ffccff;
+}
+
+/* Default container for large screens */
+
+/* Responsive Container */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 1000px;
+    /* large screen max width */
+    width: 90%;
+    /* responsive width for all screens */
+    padding: 30px;
+    background-color: white;
+    margin: 30px auto;
+    /* center horizontally */
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Extra small screens (xs) <576px */
+@media screen and (max-width: 575px) {
+    .container {
+        max-width: 95%;
+        padding: 15px;
+        margin: 15px auto;
+    }
+}
+
+/* Small screens (sm) 576px–767px */
+@media screen and (min-width: 576px) and (max-width: 767px) {
+    .container {
+        max-width: 90%;
+        padding: 20px;
+        margin: 20px auto;
+    }
+}
+
+/* Medium screens (md) 768px–991px */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+    .container {
+        max-width: 85%;
+        padding: 25px;
+        margin: 25px auto;
+    }
+}
+
+/* Large screens (lg) 992px and above */
+@media screen and (min-width: 992px) {
+    .container {
+        max-width: 1000px;
+        padding: 30px;
+        margin: 30px auto;
+    }
+}
+
+/* Responsive Section Images */
+.section-image {
+    width: 100%;
+    /* full width of container */
+    height: auto;
+    /* maintain aspect ratio */
+    object-fit: cover;
+    /* cover container nicely */
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+/* Optional: limit height for hero effect on medium/large screens */
+@media screen and (min-width: 768px) {
+    .section-image {
+        max-height: 400px;
+        /* ensures nice hero image height */
+    }
+}
+
+
+h2 {
+    color: #4a00e0;
+}
+
+p {
+    color: #333;
+    line-height: 1.6;
+}
+
+.room-card,
+.facility-card {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 505px; /* slightly reduced (~3%) to decrease height */
+    margin: 18px;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    background: white;
+    box-shadow: 0 4px 22px rgba(0, 0, 0, 0.18);
+    padding: 17px 12px 21px 12px; /* slightly smaller padding */
+    max-width: 100%;
+}
+
+/* Ensure image is first and price appears immediately under it across layouts */
+.room-card img,
+.facility-card img {
+    order: 1;
+    border-radius: 10px;
+}
+.room-card .room-price,
+.facility-card .room-price,
+.room-card p.room-price,
+.facility-card p.room-price {
+    order: 2;
+}
+.room-card .room-desc,
+.facility-card .room-desc {
+    order: 3;
+}
+.room-card i,
+.facility-card i {
+    order: 4;
+}
+.room-card h3,
+.facility-card h3 {
+    order: 5;
+}
+
+/* Facility ordering: image -> description -> icon -> title -> button */
+.facility-card img { order: 1; }
+.facility-card .facility-desc { order: 2; }
+.facility-card i { order: 3; }
+.facility-card h3 { order: 4; }
+.facility-card .card-btn { order: 5; }
+
+.facility-desc {
+    color: #333;
+    margin: 10px 14px 0 14px;
+    font-weight: 600;
+    font-size: clamp(0.98rem, 2.6vw, 1.1rem);
+}
+
+/* Room description styling - larger and responsive so viewers will notice */
+.room-desc {
+    color: #333;
+    margin: 10px 14px 0 14px;
+    line-height: 1.35;
+    font-weight: 600;
+    font-size: clamp(1.05rem, 2.8vw, 1.3rem); /* slightly bigger for visibility */
+}
+
+/* Make price and title larger and clearer */
+.room-price {
+    font-weight: 700;
+    color: #222;
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    margin: 10px 0 6px 0;
+}
+
+.room-card h3,
+.facility-card h3 {
+    color: #4a00e0;
+    margin: 8px 0 0 0;
+    font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+}
+
+.room-card i,
+.facility-card i {
+    font-size: 48px;
+    margin: 10px 0 6px 0;
+    color: #8e2de2;
+}
+
+.room-card i,
+.facility-card i {
+    font-size: 45px;
+    margin: 10px 0;
+    color: #8e2de2;
+}
+
+.room-card h3,
+.facility-card h3 {
+    color: #4a00e0;
+    margin: 5px 0;
+}
+
+.room-card p {
+    color: #333;
+}
+
+form input,
+form select {
+    width: 95%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    background: linear-gradient(to right, #8e2de2, #4a00e0);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: linear-gradient(to right, #4a00e0, #8e2de2);
+}
+
+.receipt-container {
+    padding: 20px;
+    border-radius: 10px;
+    background: #f8f8ff;
+}
+
+/* Chat Bot Styles */
+#chatbot {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 300px;
+    font-family: Arial, sans-serif;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    z-index: 999;
+}
+
+#chat-header {
+    background: linear-gradient(to right, #8e2de2, #4a00e0);
+    color: white;
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#chat-body {
+    background: white;
+    display: flex;
+    flex-direction: column;
+}
+
+#chat-messages {
+    padding: 10px;
+    height: 300px;
+    overflow-y: auto;
+    border-bottom: 1px solid #ccc;
+}
+
+/* Bot Message */
+#chat-messages .bot-message {
+    background: #2f2735;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 10px;
+    margin: 5px 0;
+    max-width: 80%;
+}
+
+/* User Message */
+#chat-messages .user-message {
+    background: #4a00e0;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 10px;
+    margin: 5px 0;
+    align-self: flex-end;
+    max-width: 80%;
+}
+
+/* Hiding input system (because you're using buttons only) */
+#chat-input, #chat-send {
+    display: none;
+}
+
+/* Option Buttons Box */
+.option-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* Option Buttons */
+.option-buttons button {
+    background: #8e2de2;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.option-buttons button:hover {
+    background: #4a00e0;
+}
+
+
+
+/* Room & Facility card images */
+.room-card img,
+.facility-card img {
+    width: 100%;
+    height: auto;
+    /* maintain aspect ratio */
+    object-fit: cover;
+}
+
+/* Card container responsiveness */
+#roomsSection{
+    display: flex;
+    justify-items: flex-start;
+    align-items: center;
+}
+
+/* Optional: reduce card width on smaller screens */
+@media screen and (max-width: 768px) {
+
+    .room-card,
+    .facility-card {
+        width: 90%;
+        margin: 10px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Make the card image reasonably sized on small screens and place price under it */
+    .room-card img,
+    .facility-card img {
+        width: 100%;
+        height: 220px; /* smaller than 10cm for better on-screen sizing */
+        object-fit: cover;
+        border-radius: 10px;
+        order: 1;
+    }
+
+    /* Show the price directly under the image */
+    .room-card p,
+    .facility-card p {
+        order: 2;
+        margin-top: 12px;
+        text-align: center;
+        font-weight: 600;
+    }
+
+    /* Move icon and title after the price */
+    .room-card i,
+    .facility-card i {
+        order: 3;
+        font-size: 40px;
+        color: #8e2de2;
+        margin: 10px 0 0 0;
+        align-self: center;
+    }
+
+    .room-card h3,
+    .facility-card h3 {
+        order: 4;
+        margin: 6px 0 0 0;
+        text-align: center;
+    }
+
+}
+
+/* Animated gradient background */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Make images smaller and place them to the left on wider screens */
+@media screen and (min-width: 768px) {
+    .room-card,
+    .facility-card {
+        /* keep cards side-by-side via container, but layout inside each card vertically */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .room-card img,
+    .facility-card img {
+        width: 213px; /* ~3% smaller width */
+        height: 175px; /* ~3% smaller height */
+        object-fit: cover;
+        border-radius: 10px;
+        margin-top: 12px;
+    }
+
+/* Make images larger overall for more prominence */
+@media screen and (min-width: 1200px) {
+    .room-card img,
+    .facility-card img {
+        width: 310px; /* ~3% smaller */
+        height: 213px; /* ~3% smaller */
+    }
+    .room-card,
+    .facility-card {
+        flex: 0 1 660px; /* slightly reduced */
+    }
+}
+
+/* Slightly larger mobile images */
+@media screen and (max-width: 768px) {
+    .room-card img,
+    .facility-card img {
+        height: 260px;
+    }
+}
+
+/* Button styles for cards and section actions */
+.card-btn,
+.section-btn {
+    display: inline-block;
+    padding: 8px 14px;
+    margin: 10px 6px 0 6px;
+    background: linear-gradient(to right, #8e2de2, #4a00e0);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card-btn:hover,
+.section-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(74,0,224,0.18);
+}
+
+.facility-desc {
+    color: #444;
+    margin: 8px 12px 0 12px;
+    font-size: clamp(0.95rem, 2.4vw, 1.05rem);
+}
+
+/* Long facilities marketing paragraph styling */
+.facilities-marketing {
+    color: #222;
+    margin: 12px 10px 18px 10px;
+    line-height: 1.6;
+    font-size: clamp(0.98rem, 1.9vw, 1.08rem);
+    background: rgba(255,255,255,0.7);
+    padding: 12px 14px;
+    border-radius: 10px;
+}
+
+.facility-price {
+    display: none;
+}
+
+    /* Price directly under the image */
+    .room-card p,
+    .facility-card p {
+        margin-top: 8px;
+        font-weight: 600;
+    }
+
+    .room-card i,
+    .facility-card i {
+        font-size: 36px;
+        margin: 8px 0 0 0;
+        color: #8e2de2;
+    }
+
+    .room-card h3,
+    .facility-card h3 {
+        margin: 6px 0 0 0;
+        color: #4a00e0;
+    }
+}
